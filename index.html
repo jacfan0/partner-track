@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a crisp, confident consulting firm's review desk; clear, never cute
+   IDEA: a client working file, with the client's data sheet beside the AI's draft memo
+   PICTURE: the promotion staircase from Business Analyst to Partner
+   COLOUR and TYPE: stone ground, black ink, brick for flags; Schibsted Grotesk throughout
+   LAYOUT: two ruled panels side by side, stacking on phones; tracker pinned on top */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--client:light-dark(#f4f2ee,#1c1a17);
+--ink:light-dark(#141414,#ece8e2);--muted:light-dark(#5a5650,#a9a39a);--line:light-dark(#cfcac2,#3a3631);
+--brick:light-dark(#c8371e,#e5603f);--brick-bg:light-dark(#f7e1dc,#3b1f19);
+--ok:light-dark(#2b7349,#74c697);--ok-bg:light-dark(#e2efe6,#1b3124);
+--warn:light-dark(#7d5300,#e3b65c);--warn-bg:light-dark(#f5ead0,#33290f);
+--real:light-dark(#1f4f7a,#8cbbe6);--real-bg:light-dark(#e6eef6,#17242f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:20px;font-weight:700}h3{font-size:17px;font-weight:700}
+p{margin:0 0 .8em}a{color:var(--real)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+[tabindex="-1"]:focus{outline:none}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--real);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg)}.flag{background:var(--brick);border-color:var(--brick);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+.hd{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-weight:800;font-size:18px;margin-right:auto}
+.trk{flex:1 1 320px}.trk-top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.trk-top b{color:var(--ink)}
+.meter{position:relative;height:10px;background:var(--line);border-radius:5px;margin:6px 0 4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:5px;transition:width .6s ease}
+.meter s{position:absolute;top:-3px;width:2px;height:16px;background:var(--bg)}
+.rungs{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)}
+.rungs .on{color:var(--ink);font-weight:700}
+.gbtn{font-size:14px;min-height:40px;padding:6px 12px}
+#gp{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 14px;max-height:min(60vh,520px);overflow:auto}
+.kick{font-size:14px;font-weight:700;color:var(--brick);margin-bottom:6px}
+.brief{font-size:18px;max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin:20px 0}
+.pane{border:1.5px solid var(--ink);border-radius:8px;padding:18px 20px}
+.client{background:var(--client)}.ai{background:var(--panel)}
+.src{font-size:13px;font-weight:700;color:var(--muted);display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.src svg{width:16px;height:16px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 8px}
+caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:6px}
+th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500;border-top:0}
+td small{font-size:13px;color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--line);font-size:15px}
+.claim{display:block;width:100%;text-align:left;font-weight:400;font-size:15px;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;background:var(--panel);color:var(--ink)}
+.claim b{margin-right:4px}
+button.claim{cursor:pointer;border-style:dashed;border-color:var(--muted)}
+button.claim[aria-pressed=true]{border:2px solid var(--brick);background:var(--brick-bg)}
+.claim.ok{border-color:var(--ok)}.claim.bad{border-color:var(--brick)}.claim.warn{border-color:var(--warn)}
+.tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px}
+.ok .tag{background:var(--ok-bg);color:var(--ok)}.bad .tag{background:var(--brick-bg);color:var(--brick)}.warn .tag{background:var(--warn-bg);color:var(--warn)}
+.act{border-top:1.5px solid var(--ink);padding-top:16px}
+.err{color:var(--brick);font-size:14px;font-weight:700;margin:8px 0 0}
+.verdict{border:1.5px solid var(--ink);border-radius:8px;padding:16px 20px;background:var(--panel);margin-bottom:14px}
+.verdict h2{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pts{font-size:15px;padding:2px 10px;border-radius:4px;background:var(--line)}
+.pts.up{background:var(--ok-bg);color:var(--ok)}.pts.down{background:var(--brick-bg);color:var(--brick)}
+.card{border:1.5px solid var(--ink);border-radius:8px;padding:14px 18px;background:var(--panel);margin-bottom:14px}
+.card .lab{font-size:13px;font-weight:700;color:var(--brick);margin-bottom:4px}
+details.real{border:1.5px solid var(--real);border-radius:8px;background:var(--real-bg);margin-bottom:18px}
+details.real summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--real);min-height:44px}
+details.real div{padding:0 18px 12px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--real);color:var(--bg);margin-right:8px;vertical-align:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero svg{width:100%;height:auto}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:18px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0 18px}
+.guide .card{margin:0}.guide .locked{border-style:dashed;color:var(--muted);background:transparent}
+.recap li{padding:6px 0;border-top:1px solid var(--line)}
+.refs li{margin-bottom:12px;padding-left:2em;text-indent:-2em}
+footer{max-width:1240px;margin:0 auto;padding:16px max(5vw,16px) 32px;font-size:14px;color:var(--muted)}
+footer button{font-size:14px;min-height:36px;padding:4px 10px}
+@media(max-width:760px){.cols,.hero{grid-template-columns:minmax(0,1fr)}.rungs{display:none}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header id="hdr" hidden>
+<div class="hd">
+<span class="logo">Partner Track</span>
+<div class="trk" id="trk" aria-live="polite"></div>
+<button class="gbtn" id="gbtn" aria-expanded="false" aria-controls="gp"></button>
+</div>
+<div id="gp" hidden></div>
+</header>
+<main id="app"></main>
+<footer>
+<p>All companies, people and data inside the game rounds are fictional, including any sources the AI cites. Findings in the blue "Real research" panels come from published sources. <button id="fref">References</button></p>
+</footer>
+<script>
+{
+const DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
+const SPARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>';
+const RANKS=[['Business Analyst',0],['Associate',2],['Consultant',4],['Project Leader',6],['Principal',8],['Partner',9]];
+const MAX=10;
+
+const ROUNDS=[
+{client:'Brewline Coffee',area:'Market sizing',brief:'Brewline, a regional coffee chain, wants to know whether the Riverton metro area is worth entering.',
+sound:false,culprit:'B',down:['C','D'],
+exhibit:`<table><caption>Riverton market data</caption>
+<tr><td>Riverton metro population</td><td class="n">1.2 million</td></tr>
+<tr><td>Adults who buy coffee out at least weekly</td><td class="n">38%</td></tr>
+<tr><td>Average spend per weekly buyer</td><td class="n">$9 per week</td></tr>
+<tr><td>Brewline's realistic market share</td><td class="n">5%</td></tr>
+<tr><td>Cost to open one store</td><td class="n">$650,000</td></tr></table>`,
+claims:[
+['A','About 456,000 adults in Riverton buy coffee out every week.','ok','Matches client data: 1.2 million × 38%'],
+['B','At $9 each, the Riverton coffee market is worth about $4.1 million a year.','bad','Error: $4.1 million is one week of spending, not one year'],
+['C','A 5% share would earn Brewline about $205,000 a year.','warn','Built on the error in claim B'],
+['D','That is less than the cost of one store, so Brewline should not enter Riverton.','warn','Built on the error in claim B']],
+what:'The math in claim B is right, but the units are wrong. $4.1 million is what Riverton spends on coffee in one week. Over a year, the market is worth about $213 million, which makes a 5% share worth roughly $10.7 million a year, far more than the cost of a store. One unit slip flipped the recommendation from "enter" to "stay out."',
+learn:{t:'How a consulting firm is built',h:`<p>Most consulting firms are organized as a pyramid, with a few partners at the top, a layer of managers in the middle, and a large base of junior consultants who handle the research, modeling and analysis behind each project (Duncan et al., 2025). Since firms have traditionally billed clients for consultants' time (Tronnier et al., 2025), the hours worked at the base of the pyramid are a big part of how firms earn revenue.</p><p>Market sizing like this is classic junior work, and AI can now produce it in seconds. A small slip like treating a weekly figure as annual, though, makes the market look 52 times smaller and would have talked the client out of a $213 million opportunity. Junior consultants have traditionally learned to catch mistakes like this by doing the math themselves.</p>`},
+guide:['Check the units','Weekly or annual, thousands or millions. When a result surprises you, sanity-check it against something you already know.']},
+
+{client:'FitCore Gyms',area:'Customer research',brief:'FitCore, a 12-location gym chain, wants to know why members are cancelling and what to fix first.',
+sound:true,
+exhibit:`<table><caption>Survey of 300 randomly selected members who cancelled in the past year</caption>
+<tr><th>Main reason for cancelling</th><th class="n">Share</th></tr>
+<tr><td>Too crowded at peak hours</td><td class="n">41%</td></tr>
+<tr><td>Price</td><td class="n">22%</td></tr>
+<tr><td>Moved away</td><td class="n">15%</td></tr>
+<tr><td>Equipment quality</td><td class="n">12%</td></tr>
+<tr><td>Other</td><td class="n">10%</td></tr></table>`,
+claims:[
+['A','Peak-hour crowding is the most common reason members cancel, cited by 41%.','ok','Matches survey: crowding row'],
+['B','That is nearly double the next most common reason, price (22%).','ok','Checks out: 41 ÷ 22 is about 1.9'],
+['C','Because only about one in five cite price, a price cut is unlikely to be the best fix.','ok','Follows from the price row'],
+['D','FitCore should pilot staggered class times and peak-hour reservations at its two busiest locations before rolling them out chain-wide.','ok','Sound reasoning: tests the fix before a full rollout']],
+what:'Every claim traces back to the survey, and the logic holds together. Starting with a pilot at two locations before a chain-wide rollout is a cautious, sensible next step.',
+learn:{t:'What AI does for junior consultants',h:`<p>Since 2023, the largest firms have built generative AI into everyday research, drafting and synthesis. McKinsey's internal tool, Lilli, searches the firm's own documents before writing an answer, a method called retrieval-augmented generation (Consultancy.uk, 2026). Consultants interviewed by Tronnier et al. (2025) said these tools improve efficiency and knowledge management, and they saw AI as a complement to their work rather than a replacement.</p><p>A straightforward summary of clean survey data like this one is the kind of task AI tends to do well. Good judgment means trusting the tool when the evidence holds up, not flagging everything out of suspicion, because a false alarm costs the team time just as a missed error does.</p>`},
+guide:['Trust what holds up','If every claim traces to the data and the logic follows, accept it. Skepticism is a tool, not a default answer.']},
+
+{client:'Delta Freight',area:'Warehouse operations',brief:'Delta Freight’s distribution center is shipping too many wrong items and wants to cut order-picking errors.',
+sound:false,culprit:'C',down:['D'],
+exhibit:`<table><caption>Picking errors by shift, last quarter</caption>
+<tr><th>Shift</th><th class="n">Error rate</th><th class="n">Hired in last 90 days</th></tr>
+<tr><td>Day</td><td class="n">0.8%</td><td class="n">10%</td></tr>
+<tr><td>Evening</td><td class="n">1.1%</td><td class="n">15%</td></tr>
+<tr><td>Night</td><td class="n">2.9%</td><td class="n">40%</td></tr></table>`,
+claims:[
+['A','The night shift’s error rate (2.9%) is more than three times the day shift’s (0.8%).','ok','Matches client data: Day and Night rows'],
+['B','The night shift also has the largest share of new hires, at 40%.','ok','Matches client data: Night row'],
+['C','Adding a second quality-check station cuts picking errors by 60% (Warehouse Operations Benchmark, 2025).','bad','No source in client data: this benchmark doesn’t exist'],
+['D','Delta should add a second quality-check station to the night shift.','warn','Built on the invented figure in claim C']],
+what:'The 60% figure appears nowhere in Delta’s data, and the "Warehouse Operations Benchmark" it cites doesn’t exist. The AI invented both. The client’s own numbers point somewhere else: the night shift has four times the day shift’s share of new hires, which suggests training or pairing new workers with experienced ones before paying for a new station.',
+learn:{t:'Hallucinations and human oversight',h:`<p>A hallucination is a confident AI answer that is false or unsupported, and it often shows up as a precise statistic with a source that sounds real. When researchers checked 636 citations from literature reviews written by ChatGPT, 55% of the GPT-3.5 citations and 18% of the GPT-4 citations pointed to works that don't exist (Walters &amp; Wilder, 2023).</p><p>The consultants interviewed by Tronnier et al. (2025) named hallucinations as one of three main barriers to wider AI use, along with client data privacy and the need for human oversight. The privacy risk became real in March 2026, when a security startup used an AI agent to break into McKinsey's Lilli in about two hours, exposing more than 728,000 files (Consultancy.uk, 2026). When an AI cites research you can't trace, treat the number as a claim to check, not a fact to build a recommendation on.</p>`},
+guide:['Trace every number','If a statistic or citation isn’t in the client data, find the original source or treat it as unproven. Precise and confident doesn’t mean real.']},
+
+{client:'Northfield Outfitters',area:'Brand strategy',brief:'Northfield, an outdoor retailer, owns three in-house brands. The CEO wants to know which one should get most of next year’s investment.',
+sound:false,culprit:'C',down:['D'],
+exhibit:`<table><caption>Brand performance, 2026</caption>
+<tr><th>Brand</th><th class="n">Revenue</th><th class="n">Growth</th><th class="n">Margin</th></tr>
+<tr><td>Trailmark</td><td class="n">$48M</td><td class="n">+18%</td><td class="n">34%</td></tr>
+<tr><td>Summit Basics</td><td class="n">$31M</td><td class="n">+6%</td><td class="n">29%</td></tr>
+<tr><td>Ridgeway Kids</td><td class="n">$22M</td><td class="n">+4%</td><td class="n">38%</td></tr></table>
+<h3 style="font-size:15px;margin-top:14px">Store manager interview notes</h3>
+<blockquote>"Almost all of Trailmark's growth is the Hollis jacket. Our supplier just told us they're discontinuing that fabric next spring."</blockquote>
+<blockquote>"Ridgeway parents keep asking when we'll carry bigger sizes. We turn people away every week."</blockquote>
+<blockquote>"Summit is steady. Nothing special either way."</blockquote>`,
+claims:[
+['A','Trailmark is Northfield’s largest brand, at $48M in revenue.','ok','Matches spreadsheet'],
+['B','Trailmark is also growing fastest, at 18% a year.','ok','Matches spreadsheet'],
+['C','That growth reflects strong, lasting demand across the brand, so Trailmark should keep leading through 2027.','bad','Contradicted by the interviews: growth rests on one product losing its supply'],
+['D','Northfield should put most of next year’s investment into Trailmark.','warn','Built on the error in claim C']],
+what:'Every number the AI used is correct, but it skipped the interviews. Trailmark’s growth comes almost entirely from one jacket that is about to lose its fabric supply, while Ridgeway has unmet demand and the highest margin. The spreadsheet supported the AI’s answer, but the interviews contradicted it.',
+learn:{t:'The jagged technological frontier',h:`<p>In a study of 758 Boston Consulting Group consultants, Dell'Acqua et al. (2026) found that AI's abilities are uneven. It performs well on some tasks and poorly on others that look just as difficult, and the line between them is hard to see. On tasks inside that frontier, consultants using GPT-4 completed 12.2% more tasks, worked 25.1% faster, and produced work of about 32% higher quality.</p><p>On a problem designed to fall outside the frontier, the result reversed: consultants using AI were 19 percentage points less likely to reach the correct answer than those working without it (Dell'Acqua et al., 2026). This round was built the same way. The AI's analysis is polished and its numbers are right, but the key evidence was in the qualitative notes it passed over.</p>`},
+guide:['Check what the AI left out','Ask whether it used all the evidence, especially interviews and notes, not just the spreadsheet. Correct numbers can still lead to the wrong answer.']},
+
+{client:'Arden Machine Works',area:'Supplier selection',brief:'Arden Machine Works is moving all of next year’s bracket and gear orders to a single supplier, split evenly between the two parts. Its procurement team wants a recommendation.',
+sound:true,
+exhibit:`<table><caption>Defect rates on parts shipped to Arden last year</caption>
+<tr><th>Part</th><th class="n">Northway</th><th class="n">Calder</th></tr>
+<tr><td>Brackets</td><td class="n">1.0%<br><small>200 shipped</small></td><td class="n">1.5%<br><small>800 shipped</small></td></tr>
+<tr><td>Gears</td><td class="n">8.0%<br><small>800 shipped</small></td><td class="n">10.0%<br><small>200 shipped</small></td></tr>
+<tr><td><b>All parts</b></td><td class="n"><b>6.6%</b><br><small>1,000 shipped</small></td><td class="n"><b>3.2%</b><br><small>1,000 shipped</small></td></tr></table>
+<h3 style="font-size:15px;margin-top:14px">Note from Arden’s procurement lead</h3>
+<blockquote>"Calder's defect rate is half of Northway's. This should be an easy call."</blockquote>`,
+claims:[
+['A','On brackets, Northway’s defect rate (1.0%) is lower than Calder’s (1.5%).','ok','Matches client data: Brackets row'],
+['B','On gears, Northway’s defect rate (8.0%) is also lower than Calder’s (10.0%).','ok','Matches client data: Gears row'],
+['C','Calder’s overall defect rate is misleading and shouldn’t decide this contract.','ok','Checks out: 800 of Calder’s 1,000 parts were brackets, the easier part to make'],
+['D','Arden should give the contract to Northway.','ok','Checks out: at a 50/50 mix, about 4.5% defects for Northway vs. 5.75% for Calder']],
+what:'The headline numbers and the procurement lead both point to Calder, but the comparison isn’t fair. Calder mostly shipped brackets, which rarely have defects, while Northway mostly shipped gears, which are much harder to make. Part by part, Northway is better at both. At the even mix Arden plans to order, Northway would ship about 4.5% defective parts compared with about 5.75% for Calder. Statisticians call this Simpson’s paradox: a total can point the opposite way from every group inside it.',
+learn:{t:'Judgment at the top',h:`<p>As AI lets consultants finish the same work in fewer hours, billing by the hour stops reflecting the value delivered. Brynjolfsson and Petropoulos (2026) expect firms to shift toward outcome-based pricing, where fees depend on results, and note that McKinsey already earns roughly a quarter of its global fees this way.</p><p>Duncan et al. (2025) describe a related shift from the traditional pyramid to a leaner "obelisk," which depends on engagement architects who frame problems and interpret AI output. In both models, what clients pay for is judgment like the call you just made: deciding which AI answers to trust, even when one contradicts the headline number and the client’s own instinct.</p>`},
+guide:['Compare like with like','A total can point the opposite way from every group inside it. Before rejecting a surprising answer, check it group by group.']}
+];
+
+const REFS=[
+'Brynjolfsson, E., &amp; Petropoulos, G. (2026). <i>Pricing consulting services in the age of agentic AI: A strategy map for executives</i> [Working paper]. Stanford Digital Economy Lab. <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/AI_Agents_and_Consulting_Service_Pricing.pdf">https://digitaleconomy.stanford.edu/app/uploads/2026/08/AI_Agents_and_Consulting_Service_Pricing.pdf</a>',
+'Consultancy.uk. (2026, March 20). <i>McKinsey AI chatbot hacked to potentially access thousands of files</i>. <a href="https://www.consultancy.uk/news/43493/mckinsey-ai-chatbot-hacked-to-potentially-access-thousands-of-files">https://www.consultancy.uk/news/43493/mckinsey-ai-chatbot-hacked-to-potentially-access-thousands-of-files</a>',
+'Dell\'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. <i>Organization Science, 37</i>(2), 403–423. <a href="https://doi.org/10.1287/orsc.2025.21838">https://doi.org/10.1287/orsc.2025.21838</a>',
+'Duncan, D. S., Anderson, T., &amp; Saviano, J. (2025). AI is changing the structure of consulting firms. <i>Harvard Business Review Digital Articles</i>, 1–9.',
+'Ransbotham, S., Kiron, D., Khodabandeh, S., Iyer, S., &amp; Das, A. (2025). <i>The emerging agentic enterprise: How leaders must navigate a new age of AI</i>. MIT Sloan Management Review and Boston Consulting Group. <a href="https://web-assets.bcg.com/dc/c5/1bcbfdc0405c85fb14972a57c20a/the-emerging-agentic-enterprise-how-leaders-must-navigate-a-new-age-of-ai.pdf">https://web-assets.bcg.com/dc/c5/1bcbfdc0405c85fb14972a57c20a/the-emerging-agentic-enterprise-how-leaders-must-navigate-a-new-age-of-ai.pdf</a>',
+'Tronnier, F., Bernet, R., Löbner, S., &amp; Rannenberg, K. (2025). Consulting in the age of AI: A qualitative study on the impact of generative AI on management consultancy services. In <i>Proceedings of the 58th Hawaii International Conference on System Sciences</i> (pp. 132–141). <a href="https://doi.org/10.24251/HICSS.2025.017">https://doi.org/10.24251/HICSS.2025.017</a>',
+'Walters, W. H., &amp; Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. <i>Scientific Reports, 13</i>, Article 14045. <a href="https://doi.org/10.1038/s41598-023-41032-5">https://doi.org/10.1038/s41598-023-41032-5</a>'];
+
+const S={i:0,score:0,res:[],mode:'decide',sel:null,err:''};
+const app=document.getElementById('app'),hdr=document.getElementById('hdr'),trk=document.getElementById('trk'),gbtn=document.getElementById('gbtn'),gp=document.getElementById('gp');
+const rankIdx=s=>RANKS.reduce((r,x,i)=>s>=x[1]?i:r,0);
+const top=el=>{window.scrollTo(0,0);if(el)el.focus({preventScroll:true})};
+
+function guideCards(){
+return '<div class="guide">'+ROUNDS.map((r,i)=>S.res[i]?`<div class="card"><p class="lab">Field guide ${i+1}</p><h3>${r.guide[0]}</h3><p style="margin:0">${r.guide[1]}</p></div>`:`<div class="card locked"><p class="lab" style="color:inherit">Field guide ${i+1}</p><p style="margin:0">Unlocks after round ${i+1}</p></div>`).join('')+'</div>';
+}
+function drawTracker(){
+const s=Math.max(0,S.score),k=rankIdx(s);
+trk.innerHTML=`<div class="trk-top"><span>Title: <b>${RANKS[k][0]}</b></span><span>Score <b>${s}</b> / ${MAX}</span></div>
+<div class="meter" role="progressbar" aria-label="Progress toward Partner" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${s}"><i style="width:${s/MAX*100}%"></i>${RANKS.slice(1).map(r=>`<s style="left:${r[1]/MAX*100}%"></s>`).join('')}</div>
+<ol class="rungs">${RANKS.map((r,i)=>`<li class="${i<=k?'on':''}">${r[0]}</li>`).join('')}</ol>`;
+const n=S.res.filter(Boolean).length;
+gbtn.textContent=`Field guide (${n}/5)`;
+if(!gp.hidden)gp.innerHTML=guideCards();
+}
+gbtn.addEventListener('click',()=>{gp.hidden=!gp.hidden;gbtn.setAttribute('aria-expanded',String(!gp.hidden));if(!gp.hidden)gp.innerHTML=guideCards()});
+document.getElementById('fref').addEventListener('click',()=>refs());
+
+function ladder(){
+const w=100,steps=RANKS.map((r,i)=>{const h=40+i*36,x=i*w,y=260-h,[a,b]=r[0].split(' ');
+return `<rect x="${x}" y="${y}" width="${w-6}" height="${h}" rx="3" fill="${i==5?'var(--brick)':'var(--panel)'}" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="${x+(w-6)/2}" y="${y+22}" text-anchor="middle" font-size="13" font-weight="700" fill="${i==5?'#fff':'var(--ink)'}">${a}</text>${b?`<text x="${x+(w-6)/2}" y="${y+38}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${b}</text>`:''}`}).join('');
+return `<svg viewBox="-4 28 608 238" role="img" aria-label="A staircase of six titles from Business Analyst up to Partner"><line x1="-4" y1="261" x2="604" y2="261" stroke="var(--ink)" stroke-width="2"/>${steps}
+<g transform="translate(47 185)"><circle cx="0" cy="0" r="9" fill="var(--ink)"/><path d="M-11 34 Q0 8 11 34 Z" fill="var(--ink)"/><rect x="5" y="16" width="14" height="10" rx="1.5" fill="var(--brick)"/></g>
+<text x="47" y="166" text-anchor="middle" font-size="13" fill="var(--muted)">You start here</text></svg>`;
+}
+
+function start(){
+hdr.hidden=true;
+app.innerHTML=`<section class="band"><div class="hero"><div>
+<p class="kick">An interactive game about AI and judgment in consulting</p>
+<h1 tabindex="-1" id="h">Partner Track</h1>
+<p class="brief">You're a new Business Analyst at Halvorsen &amp; Pike, a consulting firm where an AI tool drafts most of the analysis. Your job is to review its work before it reaches the client. Catch its mistakes, trust it when it's right, and work your way up to Partner.</p>
+<p>Five client projects. Some of the AI's recommendations are sound, and some contain errors that look just as convincing.</p>
+<div class="row" style="margin-top:18px"><button class="pri" id="go">Start your first day</button><button id="how">How to play</button></div>
+</div><div>${ladder()}</div></div>
+</section>`;
+document.getElementById('go').onclick=()=>{reset();round()};
+document.getElementById('how').onclick=how;
+top(document.getElementById('h'));
+}
+
+function how(){
+hdr.hidden=true;
+app.innerHTML=`<section class="band" style="max-width:820px">
+<h1 tabindex="-1" id="h">How to play</h1>
+<p>Each round is a project for a different fictional client. You'll see two panels side by side: the <b>client data</b>, which is accurate, and the <b>AI analyst's draft</b>, which breaks its recommendation into four claims (A to D).</p>
+<h2>Make your call</h2>
+<p>If every claim holds up, choose <b>Accept recommendation</b>. If something is wrong, choose <b>Flag a problem</b>, then click the claim where the problem starts and submit.</p>
+<div class="card"><p class="lab">Tip</p><p style="margin:0">Every claim the AI makes should trace back to something in the client data.</p></div>
+<h2>Scoring</h2>
+<table><tr><th>Your call</th><th class="n">Points</th></tr>
+<tr><td>Accept a sound recommendation</td><td class="n">+2</td></tr>
+<tr><td>Flag the claim where the error starts</td><td class="n">+2</td></tr>
+<tr><td>Flag a claim that only follows from the error</td><td class="n">+1</td></tr>
+<tr><td>Flag a sound recommendation, or an accurate claim</td><td class="n">0</td></tr>
+<tr><td>Accept a flawed recommendation</td><td class="n">−1</td></tr></table>
+<p>Your score moves you up the ladder: Associate at 2 points, Consultant at 4, Project Leader at 6, Principal at 8 and Partner at 9.</p>
+<h2>After each round</h2>
+<p>You'll see where each claim's numbers came from, unlock a card for your field guide, and can open a <b>Real research</b> panel explaining what the round shows about AI in consulting.</p>
+<div class="row" style="margin-top:20px"><button class="pri" id="go">Start your first day</button><button id="bk">Back</button></div></section>`;
+document.getElementById('go').onclick=()=>{reset();round()};
+document.getElementById('bk').onclick=start;
+top(document.getElementById('h'));
+}
+
+function reset(){S.i=0;S.score=0;S.res=[];S.mode='decide';S.sel=null;S.err='';gp.hidden=true;gbtn.setAttribute('aria-expanded','false')}
+
+function claimHTML(c){
+const [k,t,tag,src]=c;
+if(S.mode==='flag')return `<button class="claim" data-k="${k}" aria-pressed="${S.sel===k}"><b>${k}.</b>${t}</button>`;
+if(S.mode==='done')return `<div class="claim ${tag}"><b>${k}.</b>${t}<br><span class="tag">${src}</span></div>`;
+return `<div class="claim"><b>${k}.</b>${t}</div>`;
+}
+
+function round(focusId){
+const r=ROUNDS[S.i];hdr.hidden=false;drawTracker();
+let act='';
+if(S.mode==='decide')act=`<div class="act"><p style="font-weight:700">Does this recommendation hold up?</p><div class="row"><button class="pri" id="acc">Accept recommendation</button><button class="flag" id="flg">Flag a problem</button></div></div>`;
+if(S.mode==='flag')act=`<div class="act"><p style="font-weight:700">Click the claim where the problem starts, then submit.</p><div class="row"><button class="flag" id="sub">Submit flag</button><button id="can">Cancel</button></div>${S.err?`<p class="err" role="alert">${S.err}</p>`:''}</div>`;
+app.innerHTML=`<section class="band">
+<p class="kick">Round ${S.i+1} of 5 · ${r.area}</p>
+<h1 tabindex="-1" id="h">${r.client}</h1>
+<p class="brief">${r.brief}</p>
+<div class="cols">
+<div class="pane client"><p class="src">${DOC}Provided by ${r.client}</p><h2>Client data</h2>${r.exhibit}</div>
+<div class="pane ai"><p class="src">${SPARK}AI analyst draft</p><h2>Recommendation</h2><div id="claims">${r.claims.map(claimHTML).join('')}</div></div>
+</div>${act}<div id="fb">${S.mode==='done'?feedback():''}</div></section>`;
+const $=id=>document.getElementById(id);
+if(S.mode==='decide'){$('acc').onclick=()=>grade(null);$('flg').onclick=()=>{S.mode='flag';S.sel=null;S.err='';round('claims')}}
+if(S.mode==='flag'){
+app.querySelectorAll('button.claim').forEach(b=>b.onclick=()=>{S.sel=b.dataset.k;S.err='';app.querySelectorAll('button.claim').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const e=app.querySelector('.err');if(e)e.remove()});
+$('sub').onclick=()=>{if(!S.sel){S.err='Pick the claim you think is wrong first.';round('sub');return}grade(S.sel)};
+$('can').onclick=()=>{S.mode='decide';S.sel=null;S.err='';round('acc')};
+}
+if(S.mode==='done'){$('nx').onclick=()=>{gp.hidden=true;gbtn.setAttribute('aria-expanded','false');S.i++;S.mode='decide';S.sel=null;if(S.i<ROUNDS.length)round();else end()}}
+if(focusId==='claims'){const b=app.querySelector('button.claim');if(b)b.focus()}
+else if(focusId==='v'){const v=$('v');v.focus({preventScroll:true});v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+else if(focusId){const el=$(focusId);if(el)el.focus()}
+else top($('h'));
+}
+
+function grade(k){
+const r=ROUNDS[S.i];let out,pts;
+if(r.sound){out=k?'false':'right';pts=k?0:2}
+else if(!k){out='missed';pts=-1}
+else if(k===r.culprit){out='caught';pts=2}
+else if(r.down.includes(k)){out='partial';pts=1}
+else{out='wrongc';pts=0}
+S.score+=pts;S.res[S.i]={out,pts,k};S.mode='done';round('v');
+}
+
+function feedback(){
+const r=ROUNDS[S.i],{out,pts,k}=S.res[S.i];
+const M={right:['Good call','The AI got this one right, and you trusted it.'],
+false:['False alarm','Every claim in this recommendation holds up. Flagging sound work costs your team time.'],
+caught:['Caught it',`You found the error in claim ${r.culprit} before it reached the client.`],
+partial:['Close',`Claim ${k} is wrong, but only because of an earlier error in claim ${r.culprit}. Trace problems back to where they start.`],
+wrongc:['Not quite',`Claim ${k} is accurate. The problem starts in claim ${r.culprit}.`],
+missed:['Missed',`The AI's error in claim ${r.culprit} went straight into the client deliverable.`]}[out];
+const cls=pts>0?'up':pts<0?'down':'';
+const last=S.i===ROUNDS.length-1;
+return `<div class="verdict" id="v" tabindex="-1" aria-live="polite"><h2>${M[0]} <span class="pts ${cls}">${pts>0?'+':pts<0?'−':''}${Math.abs(pts)} ${Math.abs(pts)===1?'point':'points'}</span></h2><p style="margin:0">${M[1]}</p></div>
+<div class="card"><p class="lab">${r.sound?'Why the AI is right':'What the AI got wrong'}</p><p style="margin:0">${r.what}</p></div>
+<div class="card"><p class="lab">Field guide card unlocked</p><h3>${r.guide[0]}</h3><p style="margin:0">${r.guide[1]}</p></div>
+<details class="real"><summary><span class="badge">Real research</span>Learn more: ${r.learn.t}</summary><div>${r.learn.h}</div></details>
+<button class="pri" id="nx">${last?'See your final review':'Next project'}</button>`;
+}
+
+function end(){
+const s=Math.max(0,S.score),k=rankIdx(s);drawTracker();
+const L={right:'Accepted correctly',false:'False alarm',caught:'Caught the error',partial:'Partly caught',wrongc:'Flagged the wrong claim',missed:'Missed the error'};
+app.innerHTML=`<section class="band" style="max-width:960px">
+<p class="kick">Final performance review</p>
+<h1 tabindex="-1" id="h">${k===5?'You made Partner.':`You finished as ${RANKS[k][0]}.`}</h1>
+<p class="brief">You scored ${s} out of ${MAX}. ${k===5?'You caught the AI’s mistakes and trusted it when it was right, which is the judgment firms now depend on most.':`To reach Partner you need ${RANKS[5][1]} points. Open your field guide below and try again.`}</p>
+<ol class="recap" style="padding-left:1.2em">${ROUNDS.map((r,i)=>`<li><b>${r.client}</b>: ${L[S.res[i].out]} (${S.res[i].pts>0?'+':''}${S.res[i].pts})</li>`).join('')}</ol>
+<h2 style="margin-top:24px">Your field guide</h2>
+<p>Five habits for reviewing AI work, one from each project.</p>${guideCards()}
+<details class="real" open><summary><span class="badge">Real research</span>Building judgment before the pyramid shrinks</summary><div>
+<p>The BCG study found that AI helped weaker performers the most, yet catching a wrong answer outside the frontier depends on judgment that comes from experience (Dell'Acqua et al., 2026). That creates a problem. Junior consultants have traditionally built that judgment by doing the routine work AI now handles, and the consultants interviewed by Tronnier et al. (2025) expect firms to need fewer of them.</p>
+<p>The shift is happening fast, with agentic AI reaching 35% adoption in about two years (Ransbotham et al., 2025). One way to close the gap is structured training between projects, where junior consultants work through cases in which the AI's answer is deliberately flawed, as in this game, and then debrief with a manager on what they missed and why.</p></div></details>
+<div class="row"><button class="pri" id="again">Play again</button><button id="rf">References</button></div></section>`;
+document.getElementById('again').onclick=()=>{reset();round()};
+document.getElementById('rf').onclick=refs;
+top(document.getElementById('h'));
+}
+
+function refs(){
+const inGame=!hdr.hidden,back=S.mode==='done'&&S.i>=ROUNDS.length?end:(inGame&&S.i<ROUNDS.length?()=>round():start);
+const doneAll=S.i>=ROUNDS.length;
+app.innerHTML=`<section class="band" style="max-width:900px">
+<h1 tabindex="-1" id="h">References</h1>
+<ul class="refs" style="list-style:none;padding:0">${REFS.map(x=>`<li>${x}</li>`).join('')}</ul>
+<button class="pri" id="bk">${doneAll?'Back to your review':inGame?'Back to the game':'Back to start'}</button></section>`;
+document.getElementById('bk').onclick=doneAll?end:back;
+top(document.getElementById('h'));
+}
+
+start();
+}
+</script>
+</body>
+</html>
